@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lineup
+  namespace: fantasy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lineup
+  template:
+    metadata:
+      labels:
+        app: lineup
+    spec:
+      containers:
+        - name: lineup
+          image: fantasyfoot22-lineup:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ADDR
+              value: ":50053"
+            - name: PLAYERS_ADDR
+              value: "players-svc:50051"
+            - name: SCORE_ADDR
+              value: "score-svc:50052"
+            - name: DB_DSN
+              value: "postgres://fantasy:fantasy@postgres:5432/fantasy?sslmode=disable"
+          ports:
+            - containerPort: 50053
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lineup-svc
+  namespace: fantasy
+spec:
+  type: LoadBalancer
+  selector:
+    app: lineup
+  ports:
+    - name: grpc
+      port: 8080
+      targetPort: 50053

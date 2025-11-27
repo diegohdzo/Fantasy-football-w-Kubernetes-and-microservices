@@ -1,0 +1,27 @@
+syntax = "proto3";
+package fantasy.lineup;
+option go_package = "fantasyfoot22/proto/lineup;lineuppb";
+
+
+service Lineup {
+    rpc Get (GetRequest) returns (GetResponse) {}
+    rpc Add (AddRequest) returns (AddResponse) {}
+    rpc Remove(RemoveRequest) returns (RemoveResponse) {}
+    rpc Score (ScoreRequest) returns (ScoreResponse) {}
+}
+
+
+message GetRequest { string userId = 1; }
+message GetResponse { string userId = 1; map<string,string> slots = 2; }
+
+
+message AddRequest { string userId = 1; string slot = 2; string playerId = 3; }
+message AddResponse {}
+
+
+message RemoveRequest { string userId = 1; string slot = 2; }
+message RemoveResponse {}
+
+
+message ScoreRequest { string userId = 1; }
+message ScoreResponse { string userId = 1; double total = 2; }

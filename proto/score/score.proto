@@ -1,0 +1,12 @@
+syntax = "proto3";
+package fantasy.score;
+option go_package = "fantasyfoot22/proto/score;scorepb";
+
+
+service Score {
+    rpc Calc (CalcRequest) returns (CalcResponse) {}
+}
+
+
+message CalcRequest { string userId = 1; repeated string playerIds = 2; }
+message CalcResponse { string userId = 1; double total = 2; }

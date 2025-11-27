@@ -1,0 +1,21 @@
+# Go build
+/bin
+/lineup
+*.exe
+*.out
+
+# Logs
+*.log
+
+# Kubernetes
+*.local
+
+# Docker
+**/node_modules
+**/dist
+**/.docker
+
+# System
+.DS_Store
+.vscode/
+.idea/

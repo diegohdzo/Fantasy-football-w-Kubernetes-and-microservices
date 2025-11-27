@@ -1,0 +1,20 @@
+syntax = "proto3";
+package fantasy.players;
+option go_package = "fantasyfoot22/proto/players;playerspb";
+
+
+service Players {
+    rpc GetPlayer (GetPlayerRequest) returns (GetPlayerResponse) {}
+    rpc ListPlayers (ListPlayersRequest) returns (ListPlayersResponse) {}
+}
+
+
+message GetPlayerRequest { string id = 1; }
+message GetPlayerResponse { Player player = 1; }
+
+
+message ListPlayersRequest {}
+message ListPlayersResponse { repeated Player players = 1; }
+
+
+message Player { string id = 1; string name = 2; string team = 3; string pos = 4; }
